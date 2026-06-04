@@ -1,0 +1,219 @@
+:root {
+    --bg-start: #f7fbff;
+    --bg-end: #dbe8f7;
+    --header-start: #ffb347;
+    --header-end: #ffcc33;
+    --card-border: #1d7cf2;
+    --card-shadow: rgba(15, 23, 42, 0.16);
+    --card-bg: #ffffff;
+    --text-primary: #1f2a37;
+    --text-muted: #5f6b79;
+    --text-link: #1d7cf2;
+    --text-link-hover: #0f57a1;
+    --button-start: #1d7cf2;
+    --button-end: #0056b3;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Inter", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background: radial-gradient(circle at top left, rgba(255,255,255,0.9), transparent 25%),
+                linear-gradient(180deg, var(--bg-start) 0%, var(--bg-end) 100%);
+    color: var(--text-primary);
+}
+
+.page-header {
+    padding: 3rem 1rem;
+    background: linear-gradient(135deg, var(--header-start), var(--header-end));
+    color: #1f1f1f;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+.page-header h1 {
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    margin-bottom: 0.5rem;
+}
+
+.page-header .lead {
+    max-width: 720px;
+    margin: 0 auto 1.5rem;
+    color: #2d2d2d;
+}
+
+#continent {
+    min-width: 220px;
+    max-width: 320px;
+    width: 100%;
+    padding: 0.9rem 1rem;
+    border-radius: 999px;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    background: #ffffff;
+    box-shadow: 0 10px 20px rgba(17, 34, 68, 0.06);
+    font-size: 1rem;
+}
+
+main {
+    padding: 0 1rem 3rem;
+}
+
+#countries-list {
+    justify-content: center;
+}
+
+.country-card {
+    border: none;
+    border-radius: 1.25rem;
+    box-shadow: 0 18px 40px var(--card-shadow);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    overflow: hidden;
+}
+
+.country-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 24px 50px rgba(15, 23, 42, 0.22);
+}
+
+.country-card img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-top-left-radius: 1.25rem;
+    border-top-right-radius: 1.25rem;
+    border-bottom: 4px solid var(--card-border);
+}
+
+.country-card .card-body {
+    flex-grow: 1;
+    background: linear-gradient(180deg, #ffffff 0%, #f4f7fb 100%);
+    padding: 1.25rem;
+}
+
+.country-card .card-title {
+    color: var(--text-primary);
+    margin-bottom: 0.85rem;
+    font-size: 1.05rem;
+}
+
+.country-card .card-title a {
+    color: var(--text-link);
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.country-card .card-title a:hover {
+    color: var(--text-link-hover);
+}
+
+.country-info {
+    font-size: 0.88rem;
+    line-height: 1.75;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+}
+
+.country-info p {
+    margin-bottom: 0.55rem;
+}
+
+.country-info b {
+    color: #25334a;
+}
+
+.btn-detail {
+    background: linear-gradient(135deg, var(--button-start), var(--button-end));
+    border: none;
+    margin-top: auto;
+    padding: 0.65rem 0.9rem;
+    border-radius: 999px;
+    font-weight: 600;
+}
+
+.btn-detail:hover,
+.btn-detail:focus {
+    background: linear-gradient(135deg, #0056b3 0%, #003d82 100%);
+    color: white;
+}
+
+footer {
+    padding: 2rem 1rem;
+    background: #15202b;
+    color: #d8e3ef;
+    text-align: center;
+    border-top: 1px solid rgba(255,255,255,0.06);
+}
+
+footer small {
+    color: #8ea0b3;
+}
+
+.modal-content {
+    border-radius: 1rem;
+    overflow: hidden;
+}
+
+.modal-header {
+    background: linear-gradient(135deg, #0056b3 0%, #1d7cf2 100%);
+    border-bottom: none;
+    color: white;
+}
+
+.modal-title {
+    font-weight: 700;
+}
+
+.modal-body {
+    padding: 1.5rem 1.5rem 0.75rem;
+    line-height: 1.75;
+    color: #323a44;
+}
+
+.modal-body img {
+    max-height: 120px;
+    object-fit: contain;
+    margin-bottom: 1rem;
+}
+
+.modal-footer {
+    border-top: none;
+    padding: 1rem 1.5rem 1.5rem;
+}
+
+.modal-footer .btn-danger,
+.modal-header .btn-close {
+    border: none;
+}
+
+@media (max-width: 992px) {
+    .page-header {
+        padding: 2.5rem 1rem;
+    }
+
+    .country-card .card-body {
+        padding: 1rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .page-header {
+        padding: 2rem 1rem;
+    }
+
+    .page-header .lead {
+        font-size: 1rem;
+    }
+
+    #continent {
+        max-width: 100%;
+    }
+}
